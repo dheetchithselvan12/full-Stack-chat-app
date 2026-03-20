@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-2xl border border-white/20 shadow-2xl;
+  }
+
+  .scrollbar-custom {
+    scrollbar-width: thin;
+    scrollbar-color: #3d4d6f #3a3b3e;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: #e5e7eb;
+    border-radius: 999px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background: #b4bdcf;
+    border-radius: 999px;
+    border: 2px solid #e5e7eb;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    background: #1e263d;
+  }
+
+}
