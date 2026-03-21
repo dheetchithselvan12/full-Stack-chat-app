@@ -4,6 +4,7 @@ import crypto from "crypto";
 import User from "../models/User.js";
 import sendEmail from "../utils/sendEmail.js";
 import cloudinary from "../lib/cloudinary.js"
+import { getClientUrl } from "../lib/env.js";
 
 // Register
 
@@ -36,9 +37,9 @@ export const Signup = async (req, res) => {
         });
 
         const token = generateToken(newUser)
-        
-        res.json({ token,userData: newUser, message: "Account created successfully"})
-        console.log(userData);
+        const { password: _password, ...safeUser } = newUser.toObject();
+
+        res.json({ token, userData: safeUser, message: "Account created successfully" })
     }
     catch (error) {
         console.log(error.message);
@@ -69,9 +70,9 @@ export const Login = async (req, res) => {
         const token = generateToken(userData)
         console.log("User token : ",token);
 
+        const { password: _password, ...safeUser } = userData.toObject();
 
-        res.json({userData, token, message: "Login successful"})
-        console.log(userData);
+        res.json({ userData: safeUser, token, message: "Login successful" })
         
     }
     catch (error) {
@@ -102,7 +103,9 @@ export const forgotPassword = async (req, res) => {
 
     await user.save();
 
-    const resetUrl = `http://localhost:5173/reset-password/${resetToken}`;
+    const clientUrl =
+        getClientUrl() || (typeof req.headers.origin === "string" ? req.headers.origin : "");
+    const resetUrl = `${clientUrl.replace(/\/$/, "") || "http://localhost:5173"}/reset-password/${resetToken}`;
 
     const message = `You requested a password reset.
     Click the link below:

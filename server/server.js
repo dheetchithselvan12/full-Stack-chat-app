@@ -2,6 +2,7 @@ import express from "express"
 import "dotenv/config"
 import cors from "cors"
 import { connectDB } from "./lib/db.js";
+import { corsOrigin } from "./lib/cors.js";
 import {router} from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import messageRoute from "./routes/messageRoutes.js"
@@ -9,16 +10,18 @@ import{app, server} from "./socket.js"
 import profileRoutes from "./routes/profileRoutes.js"
 
 import path from "path"
+import { fileURLToPath } from "url";
 
 
 
-const __dirname = path.resolve();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Middleware
 app.use(express.json({limit : "25mb"}));
 app.use(express.urlencoded({ extended: true, limit: "25mb" }));
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: corsOrigin,
     credentials: true
 }));
 
