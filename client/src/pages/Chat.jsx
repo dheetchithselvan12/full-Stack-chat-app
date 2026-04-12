@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useContext } from "react";
 import ChatWindow from "../components/chat/ChatWindow";
 import UserList from "../components/chat/UserList";
 import { getUsers } from "../services/userService";
@@ -6,9 +6,12 @@ import { getMessages } from "../services/messageService";
 import socket from "../../src/socket.js";
 import chatImg from "../assets/chat.png";
 import RightSidebar from "../components/chat/RightSidebar.jsx";
+import AuthContext from "../context/AuthContext";
 const Chat = () => {
+  const { user } = useContext(AuthContext);
   const [users, setUsers] = useState([]);
   const [onlineUsers, setOnlineUsers] = useState([]);
+  const [loadingUsers, setLoadingUsers] = useState(true);
 
   const [selectedUser, setSelectedUser] = useState(null);
   const [message, setMessage] = useState("");
@@ -17,8 +20,8 @@ const Chat = () => {
 
   const [messages, setMessages] = useState([]);
   const userToken = localStorage.getItem("token");
-  const user = JSON.parse(localStorage.getItem("user"));
-  const currentUser = JSON.parse(localStorage.getItem("user")); // currentUser means who logged-in
+  const storedUser = typeof window !== "undefined" ? JSON.parse(localStorage.getItem("user")) : null;
+  const currentUser = user || storedUser; // currentUser means who logged-in
 
   const [togleProfile, setTogleProfile] = useState(false);
 
@@ -81,7 +84,7 @@ const Chat = () => {
       socket.off("showTyping");
       socket.off("hideTyping");
     };
-  }, [selectedUser]);
+  }, [selectedUser, selectedUserId]);
 
   // user is join and get online users
   useEffect(() => {
@@ -106,7 +109,7 @@ const Chat = () => {
         console.log("Usesr is disconnected");
       });
     };
-  }, [selectedUser]);
+  }, [user, selectedUser, selectedUserId]);
 
   // send message to selected user
   const messageSend = () => {
@@ -154,28 +157,31 @@ const Chat = () => {
   // fetch users
   useEffect(() => {
     const fetchUsers = async () => {
+      setLoadingUsers(true);
       try {
         const { data } = await getUsers();
 
         //  Remove logged-in users from list
-        if (!currentUser) {
+        if (!user) {
           setUsers(data);
         } else {
           const filteredUsers = data.filter(
-            (user) => user._id !== currentUser._id,
+            (userItem) => userItem._id !== user._id,
           );
           setUsers(filteredUsers);
         }
       } catch (err) {
-        console.error("Error fetching users");
-        console.log(err);
+        console.error("Error fetching users:", err);
+        setUsers([]);
+      } finally {
+        setLoadingUsers(false);
       }
     };
     fetchUsers();
-  }, []);
+  }, [user]);
 
   return (
-    <div className="h-[100dvh] md:h-screen flex items-center justify-center p-0 md:p-4">
+    <div className="h-dvh md:h-screen flex items-center justify-center p-0 md:p-4">
       <div className="glass flex flex-col md:flex-row w-full max-w-6xl h-full md:h-[80vh] rounded-xl overflow-hidden min-h-0">
         <div
           className={`
@@ -190,6 +196,7 @@ const Chat = () => {
             onlineUsers={onlineUsers}
             showMenu={showMenu}
             openMenu={openMenu}
+            loading={loadingUsers}
           />
         </div>
 

@@ -16,6 +16,7 @@ const ChatWindow = ({
   handleProfile,
 }) => {
   const chatHistoryRef = useRef(null);
+  const currentUserId = user?._id;
   // Auto to Bottom scroll
   const scrollToBottom = () => {
     const el = chatHistoryRef.current;
@@ -24,7 +25,8 @@ const ChatWindow = ({
     // Scroll only the chat history pane (avoid scrolling the whole page).
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   };
-  const isOnline = onlineUsers[selectedUser._id];
+
+  const isOnline = selectedUser ? onlineUsers[selectedUser._id] : false;
 
   useEffect(() => {
     scrollToBottom();
@@ -75,13 +77,13 @@ const ChatWindow = ({
           <div
             key={index}
             className={`flex ${
-              msg.senderId === user._id ? "justify-end" : "justify-start"
+              msg.senderId === currentUserId ? "justify-end" : "justify-start"
             }`}
           >
             <div
               className={`max-w-[75%] px-3 py-2 rounded-lg text-sm md:text-base
               ${
-                msg.senderId === user._id
+                msg.senderId === currentUserId
                   ? "bg-green-900 text-white"
                   : "bg-gray-400 text-black"
               }`}

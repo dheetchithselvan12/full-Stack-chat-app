@@ -3,13 +3,21 @@ import { createContext, useState } from "react";
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      return JSON.parse(localStorage.getItem("user"));
+    } catch (err) {
+      console.log(err);
+
+      return null;
+    }
+  });
 
   const login = (data) => {
     const userObj = data.user || data.userData;
     setUser(userObj);
     localStorage.setItem("token", data.token);
-
     localStorage.setItem("user", JSON.stringify(userObj));
   };
 
