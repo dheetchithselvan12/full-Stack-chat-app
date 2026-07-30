@@ -38,7 +38,8 @@ A real-time chat application built with React, Node.js, Express, and Socket.io.
 
 1. Create a Render.com account
 2. Connect your GitHub/GitLab repository
-3. Set up MongoDB (Render.com or external)
+3. Set up MongoDB Atlas or another hosted MongoDB database
+4. Create Cloudinary credentials for profile image uploads
 
 ### Deployment Steps
 
@@ -51,9 +52,8 @@ A real-time chat application built with React, Node.js, Express, and Socket.io.
    - Render will automatically detect the `render.yaml` file
 
 3. **Configure Environment Variables**:
-   For each service, set the following environment variables:
+   Set the following variables on the `chat-app` web service:
 
-   **Server Service**:
    - `NODE_ENV=production`
    - `MONGODB_URI=your-mongodb-connection-string`
    - `JWT_SECRET=your-secure-jwt-secret`
@@ -62,32 +62,22 @@ A real-time chat application built with React, Node.js, Express, and Socket.io.
    - `CLOUDINARY_CLOUD_NAME=your-cloudinary-cloud-name`
    - `CLOUDINARY_API_KEY=your-cloudinary-api-key`
    - `CLOUDINARY_API_SECRET=your-cloudinary-api-secret`
-
-   **Client Service**:
-   - Environment variables are automatically linked via `render.yaml`
+   - Optional: `CLIENT_URL=https://your-render-app.onrender.com` for password reset links
 
 4. **Deploy**:
    - Click "Create Blueprint"
-   - Render will build and deploy both services
-   - The client will be available at `https://your-app-name.onrender.com`
-   - The API will be available at `https://your-api-name.onrender.com`
+   - Render will install server and client dependencies, build the Vite client, and start the Express server
+   - The app, API, and Socket.IO server will all be available on the same Render URL
 
 ### Manual Service Creation (Alternative)
 
 If you prefer to create services manually:
 
-1. **Create Web Service for Server**:
+1. **Create one Web Service from the repository root**:
    - Runtime: Node
-   - Build Command: `npm install`
+   - Build Command: `npm run build`
    - Start Command: `npm start`
    - Add environment variables as listed above
-
-2. **Create Web Service for Client**:
-   - Runtime: Node
-   - Build Command: `npm install && npm run build`
-   - Start Command: `npm run preview`
-   - Publish Directory: `dist`
-   - Add `VITE_API_URL` and `VITE_SOCKET_URL` pointing to your server service
 
 ## Environment Variables
 
@@ -97,7 +87,7 @@ Copy `.env.example` to `.env` and fill in your values:
 - `JWT_SECRET`: Secure random string for JWT signing
 - `EMAIL_USER`/`EMAIL_PASS`: Gmail credentials for password reset
 - `CLOUDINARY_*`: Cloudinary credentials for image uploads
-- `CLIENT_URL`: Your deployed client URL (for CORS)
+- `CLIENT_URL`: Optional deployed app URL for CORS and password reset links
 
 ## API Endpoints
 

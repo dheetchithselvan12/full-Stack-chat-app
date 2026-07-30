@@ -1,9 +1,8 @@
 services:
-  # Backend API Server
   - type: web
-    name: chat-app-server
+    name: chat-app
     runtime: node
-    buildCommand: npm install
+    buildCommand: npm run build
     startCommand: npm start
     envVars:
       - key: NODE_ENV
@@ -22,28 +21,4 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
-      - key: CLIENT_URL
-        fromService:
-          type: web
-          name: chat-app-client
-          property: host
     healthCheckPath: /api/users
-
-  # Frontend Client
-  - type: web
-    name: chat-app-client
-    runtime: node
-    buildCommand: npm install && npm run build
-    startCommand: npm run preview
-    envVars:
-      - key: VITE_API_URL
-        fromService:
-          type: web
-          name: chat-app-server
-          property: host
-      - key: VITE_SOCKET_URL
-        fromService:
-          type: web
-          name: chat-app-server
-          property: host
-    staticPublishPath: ./dist

@@ -48,10 +48,12 @@ const UserList = ({
                  }`}
               >
                 <div className="relative">
-                  <img
-                    src={user.profilePic || avator}
-                    className={`${user.profilePic ? "  rounded-full w-10 h-10 md:w-12 md:h-12 shrink-0" : "rounded-full w-10 h-10 md:w-12 md:h-12 shrink-0 bg-gray-400 p-1 "}`}
-                  />
+                  <div className="rounded-full ">
+                    <img
+                      src={user.profilePic || avator}
+                      className={`${user.profilePic ? "rounded-full w-10 h-10 md:w-12 md:h-12 object-cover shrink-0" : "rounded-full w-10 h-10 md:w-12 md:h-12 shrink-0 bg-gray-400 p-1 "}`}
+                    />
+                  </div>
                   {isOnline && (
                     <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></span>
                   )}

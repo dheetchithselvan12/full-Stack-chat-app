@@ -6,7 +6,7 @@ const RightSidebar = ({ selectedUser }) => {
     <div className="text-white">
       <img
         src={selectedUser.profilePic || avator}
-        className={`w-35 h-35 rounded-full ${!selectedUser.profilePic ? "invert brightness-0 border-2 p-4 " : " "} `}
+        className={`w-35 h-35 rounded-full object-cover ${!selectedUser.profilePic ? "invert brightness-0 border-2 p-4 " : " "} `}
         alt="User profile image"
       />
       <div className="flex-col place-items-center py-2">

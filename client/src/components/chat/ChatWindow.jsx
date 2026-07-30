@@ -35,7 +35,7 @@ const ChatWindow = ({
   return (
     <div className={`flex flex-col h-full min-h-0 `}>
       <div
-        className={`sticky top-0 p-4 border-b font-bold flex justify-between items-center shrink-0 bg-white/10 backdrop:blur-md 
+        className={`sticky top-0 p-4 border-b font-bold flex justify-between items-center shrink-0 bg-gray-500/10 backdrop:blur-md 
            `}
       >
         {selectedUser ? (
@@ -43,7 +43,7 @@ const ChatWindow = ({
             <img
               src={selectedUser.profilePic || avator}
               onClick={handleProfile}
-              className={`w-8 h-8 md:w-12 md:h-12 rounded-full shrink-0 cursor-pointer me-3 ${selectedUser.profilePic ? "" : "p-1 bg-white/70"} `}
+              className={`w-8 h-8 md:w-12 md:h-12 object-cover rounded-full shrink-0 cursor-pointer me-3 ${selectedUser.profilePic ? "" : "p-1 bg-white/70"} `}
             />
 
             <div>
@@ -106,10 +106,10 @@ const ChatWindow = ({
       </div>
 
       {/* Input and Button */}
-      <div className="sticky bottom-0 p-3 border-t flex gap-2 shrink-0 bg-white/10 backdrop:blur-md">
+      <div className="sticky bottom-0 px-5 py-3 flex gap-4 shrink-0  backdrop:blur-md">
         <input
           type="text"
-          className="flex-1 border border-white/30 bg-white/10 text-white placeholder:text-white/60 p-2  rounded-lg focus:outline-none focus:ring-2 focus:ring-white/10 text-sm md:text-base"
+          className="flex-1 border border-white/30 bg-white/10 text-white placeholder:text-white/60 px-4 py-2  rounded-4xl focus:outline-none focus:ring-2 focus:ring-white/10 text-sm md:text-base"
           value={message}
           placeholder="Message"
           onChange={handleTyping}
@@ -117,9 +117,12 @@ const ChatWindow = ({
 
         <button
           onClick={messageSend}
-          className={`bg-gray-100/10 border border-white/30 hover:bg-gray-100/20 text-white px-4 rounded-lg text-sm md:text-base cursor-pointer`}
+          className={`bg-gray-100/10 border border-white/30 hover:bg-gray-100/20 text-white px-4 rounded-3xl text-sm md:text-base cursor-pointer`}
         >
-          <img src={sendImg} className="w-8 h-8 invert brightness-0" />
+          <img
+            src={sendImg}
+            className="w-8 h-8 invert hover:scale-110 duration-500 brightness-0"
+          />
         </button>
       </div>
     </div>
